@@ -1,10 +1,31 @@
 {
   "schema_version": 1,
-  "scanner_version": "1.3.9",
-  "scanner_git_sha": "cffa0ecf34391b7e5ae4a99f11ff97e9dd266e93",
+  "scanner_version": "1.3.20",
+  "scanner_git_sha": "d108659511370017d3e5adf8ed34fc79edf6880f",
   "outcome": "COMPLETE",
   "scope_resolved": "all",
   "files": [
+    {
+      "path": "compare_report.py",
+      "status": "examined",
+      "passes": {
+        "code": {
+          "status": "examined"
+        },
+        "asset": {
+          "status": "examined"
+        }
+      }
+    },
+    {
+      "path": "expected/qryptive-scan-report.json",
+      "status": "examined",
+      "passes": {
+        "asset": {
+          "status": "examined"
+        }
+      }
+    },
     {
       "path": "src/go/crypto_legacy.go",
       "status": "examined",
@@ -60,90 +81,111 @@
       "line": 17,
       "algorithm": "MD5",
       "severity": "HIGH",
-      "recommendation": "Replace with SHA-256 or SHA-3"
+      "rule_id": "PQC-MD5",
+      "recommendation": "Replace with SHA-256 or SHA-3, or with Argon2 or bcrypt if it hashes passwords. This hash is broken today by practical collision attacks, so the risk does not depend on quantum computers."
     },
     {
       "path": "src/go/crypto_legacy.go",
       "line": 22,
       "algorithm": "SHA-1",
       "severity": "HIGH",
-      "recommendation": "Replace with SHA-256 or SHA-3"
+      "rule_id": "PQC-SHA-1",
+      "recommendation": "Replace with SHA-256 or SHA-3, or with Argon2 or bcrypt if it hashes passwords. This hash is broken today by practical collision attacks, so the risk does not depend on quantum computers."
     },
     {
       "path": "src/go/crypto_legacy.go",
       "line": 27,
       "algorithm": "DES",
       "severity": "CRITICAL",
-      "recommendation": "Replace with AES-256-GCM for symmetric encryption"
+      "rule_id": "PQC-DES",
+      "recommendation": "Replace with AES-256-GCM. This cipher is broken or too weak today, so the risk does not depend on quantum computers."
     },
     {
       "path": "src/go/crypto_legacy.go",
       "line": 38,
       "algorithm": "RSA",
-      "severity": "HIGH",
-      "recommendation": "Replace with ML-KEM (CRYSTALS-Kyber) for key encapsulation or ML-DSA (CRYSTALS-Dilithium) for signatures"
+      "severity": "CRITICAL",
+      "rule_id": "PQC-RSA",
+      "recommendation": "Migrate to ML-KEM for key exchange, ML-DSA for signatures. A 1024-bit RSA key is also too small to be safe against ordinary computers today, so generate at least 2048 bits now whatever the quantum timeline."
     },
     {
       "path": "src/go/crypto_legacy.go",
       "line": 43,
       "algorithm": "RSA",
       "severity": "HIGH",
-      "recommendation": "Replace with ML-KEM (CRYSTALS-Kyber) for key encapsulation or ML-DSA (CRYSTALS-Dilithium) for signatures"
+      "rule_id": "PQC-RSA",
+      "recommendation": "Migrate to ML-KEM for key exchange, ML-DSA for signatures."
     },
     {
       "path": "src/go/crypto_legacy.go",
       "line": 48,
       "algorithm": "HMAC",
       "severity": "INFO",
-      "recommendation": "No action needed \u2014 algorithm is quantum-safe"
+      "rule_id": "PQC-HMAC",
+      "recommendation": "HMAC is quantum-resistant. No post-quantum migration is needed."
     },
     {
       "path": "src/java/LegacyCryptoService.java",
       "line": 26,
       "algorithm": "MD5",
       "severity": "HIGH",
-      "recommendation": "MD5 is cryptographically broken. Upgrade to SHA-256."
+      "rule_id": "PQC-MD5",
+      "recommendation": "Replace with SHA-256 or SHA-3, or with Argon2 or bcrypt if it hashes passwords. This hash is broken today by practical collision attacks, so the risk does not depend on quantum computers."
     },
     {
       "path": "src/java/LegacyCryptoService.java",
       "line": 32,
       "algorithm": "SHA-1",
       "severity": "HIGH",
-      "recommendation": "SHA-1 has collision vulnerabilities. Upgrade to SHA-256 or SHA-3."
+      "rule_id": "PQC-SHA-1",
+      "recommendation": "Replace with SHA-256 or SHA-3, or with Argon2 or bcrypt if it hashes passwords. This hash is broken today by practical collision attacks, so the risk does not depend on quantum computers."
     },
     {
       "path": "src/java/LegacyCryptoService.java",
       "line": 38,
       "algorithm": "RSA",
       "severity": "HIGH",
-      "recommendation": "Migrate to ML-KEM-768 (key exchange) or ML-DSA-65 (signatures) per NIST FIPS 203/204."
+      "rule_id": "PQC-RSA",
+      "recommendation": "Migrate to ML-KEM for key exchange, ML-DSA for signatures."
     },
     {
       "path": "src/java/LegacyCryptoService.java",
       "line": 43,
       "algorithm": "DES",
       "severity": "CRITICAL",
-      "recommendation": "DES is broken. Replace with AES-256 immediately."
+      "rule_id": "PQC-DES",
+      "recommendation": "Replace with AES-256-GCM. This cipher is broken or too weak today, so the risk does not depend on quantum computers."
     },
     {
       "path": "src/java/LegacyCryptoService.java",
       "line": 48,
       "algorithm": "RSA",
-      "severity": "HIGH",
-      "recommendation": "Migrate to ML-KEM-768 (key exchange) or ML-DSA-65 (signatures) per NIST FIPS 203/204."
+      "severity": "CRITICAL",
+      "rule_id": "PQC-RSA",
+      "recommendation": "Migrate to ML-KEM for key exchange, ML-DSA for signatures. A 1024-bit RSA key is also too small to be safe against ordinary computers today, so generate at least 2048 bits now whatever the quantum timeline."
     },
     {
       "path": "src/java/LegacyCryptoService.java",
       "line": 63,
-      "algorithm": "SHA-256",
+      "algorithm": "HMAC",
       "severity": "INFO",
-      "recommendation": "SHA-256 is quantum-resistant. No migration needed."
+      "rule_id": "PQC-HMAC",
+      "recommendation": "HMAC is quantum-resistant. No post-quantum migration is needed."
+    },
+    {
+      "path": "src/java/LegacyCryptoService.java",
+      "line": 1,
+      "algorithm": "UNKNOWN",
+      "severity": "INFO",
+      "rule_id": "PQC-UNKNOWN",
+      "recommendation": "BouncyCastle provider is registered. Audit downstream getInstance() calls \u2014 BC supports both vulnerable (RSA/EC) and PQC (ML-KEM/ML-DSA via bcprov-pqc) algorithms."
     },
     {
       "path": "src/java/LegacyCryptoService.java",
       "line": 57,
       "algorithm": "HMAC",
       "severity": "INFO",
+      "rule_id": "PQC-HMAC",
       "recommendation": "JWT HS256 = HMAC + SHA-256. Symmetric MAC, quantum-safe under Grover at typical key sizes."
     },
     {
@@ -151,41 +193,47 @@
       "line": 11,
       "algorithm": "MD5",
       "severity": "HIGH",
-      "recommendation": "MEDIUM PRIORITY: Plan migration within 2-3 years. Review for quantum resistance. Reasoning: Algorithm will be vulnerable when quantum computers mature; Digital signatures are critical for authentication and integrity. Good opportunity to implement quantum-safe algorithms from the start. While not immediately vulnerable, migration planning should begin now."
-    },
-    {
-      "path": "src/python/legacy_auth.py",
-      "line": 16,
-      "algorithm": "SHA-1",
-      "severity": "HIGH",
-      "recommendation": "MEDIUM PRIORITY: Plan migration within 2-3 years. Review for quantum resistance. Reasoning: Algorithm will be vulnerable when quantum computers mature; Digital signatures are critical for authentication and integrity. Good opportunity to implement quantum-safe algorithms from the start. While not immediately vulnerable, migration planning should begin now."
+      "rule_id": "PQC-MD5",
+      "recommendation": "Replace with SHA-256 or SHA-3, or with Argon2 or bcrypt if it hashes passwords. This hash is broken today by practical collision attacks, so the risk does not depend on quantum computers."
     },
     {
       "path": "src/python/legacy_auth.py",
       "line": 21,
       "algorithm": "RSA",
-      "severity": "HIGH",
-      "recommendation": "URGENT: Immediate migration required. Migrate to ML-KEM for key exchange, ML-DSA for signatures. Reasoning: RSA-1024 is cryptographically broken by classical computers; Digital signatures are critical for authentication and integrity; Below current minimum recommended key size. Good opportunity to implement quantum-safe algorithms from the start. Quantum computers capable of breaking this algorithm may emerge within 10-15 years."
+      "severity": "CRITICAL",
+      "rule_id": "PQC-RSA",
+      "recommendation": "URGENT: Immediate migration required. Migrate to ML-KEM for key exchange, ML-DSA for signatures. Reasoning: RSA-1024 is cryptographically broken by classical computers; Digital signatures are critical for authentication and integrity; Production system requires careful migration planning; Below current minimum recommended key size. Consider hybrid approach for production transition to minimize downtime. Quantum computers capable of breaking this algorithm may emerge within 10-15 years."
     },
     {
       "path": "src/python/legacy_auth.py",
       "line": 26,
       "algorithm": "ECC",
       "severity": "HIGH",
-      "recommendation": "HIGH PRIORITY: Plan migration within 6-12 months. Migrate to ML-DSA for signatures, ML-KEM for key agreement. Reasoning: ECC will be broken by large-scale quantum computers; Digital signatures are critical for authentication and integrity; Strong classical curve but quantum-vulnerable. Good opportunity to implement quantum-safe algorithms from the start. Quantum computers capable of breaking this algorithm may emerge within 10-15 years."
+      "rule_id": "PQC-ECC",
+      "recommendation": "HIGH PRIORITY: Plan migration within 6-12 months. Migrate to ML-DSA for signatures, ML-KEM for key agreement. Reasoning: ECC will be broken by large-scale quantum computers; Digital signatures are critical for authentication and integrity; Production system requires careful migration planning; Strong classical curve but quantum-vulnerable. Consider hybrid approach for production transition to minimize downtime. Quantum computers capable of breaking this algorithm may emerge within 10-15 years."
     },
     {
       "path": "src/python/legacy_auth.py",
       "line": 31,
       "algorithm": "RSA",
       "severity": "HIGH",
-      "recommendation": "URGENT: Immediate migration required. Migrate to ML-KEM for key exchange, ML-DSA for signatures. Reasoning: RSA-1024 is cryptographically broken by classical computers; Digital signatures are critical for authentication and integrity; Below current minimum recommended key size. Good opportunity to implement quantum-safe algorithms from the start. Quantum computers capable of breaking this algorithm may emerge within 10-15 years."
+      "rule_id": "PQC-RSA",
+      "recommendation": "HIGH PRIORITY: Plan migration within 6-12 months. Migrate to ML-KEM for key exchange, ML-DSA for signatures. Reasoning: RSA-4096 is secure against classical attacks but vulnerable to quantum computers; Digital signatures are critical for authentication and integrity; Production system requires careful migration planning; Strong classical security but still quantum-vulnerable. Consider hybrid approach for production transition to minimize downtime. Quantum computers capable of breaking this\u2026"
+    },
+    {
+      "path": "src/python/legacy_auth.py",
+      "line": 16,
+      "algorithm": "HMAC",
+      "severity": "LOW",
+      "rule_id": "PQC-HMAC",
+      "recommendation": "This HMAC uses SHA-1. As an HMAC it is not broken today, but move to HMAC-SHA-256 when you next touch it."
     },
     {
       "path": "src/terraform/kms_weak.tf",
       "line": 3,
       "algorithm": "RSA",
       "severity": "HIGH",
+      "rule_id": "PQC-RSA",
       "recommendation": "KMS key aws_kms_key.weak_key uses RSA_2048. RSA_2048 is quantum-vulnerable at every key size and curve. CNSA 2.0 replaces RSA and elliptic-curve keys with ML-DSA-87 for signatures and ML-KEM-1024 for key establishment."
     },
     {
@@ -193,6 +241,7 @@
       "line": 9,
       "algorithm": "RSA",
       "severity": "HIGH",
+      "rule_id": "PQC-RSA",
       "recommendation": "KMS key aws_kms_key.compliant_key uses RSA_4096. RSA_4096 is quantum-vulnerable at every key size and curve. CNSA 2.0 replaces RSA and elliptic-curve keys with ML-DSA-87 for signatures and ML-KEM-1024 for key establishment."
     },
     {
@@ -200,6 +249,7 @@
       "line": 15,
       "algorithm": "RSA",
       "severity": "HIGH",
+      "rule_id": "PQC-RSA",
       "recommendation": "TLS private key uses RSA-2048. RSA-2048 is quantum-vulnerable at every key size and curve. CNSA 2.0 replaces RSA and elliptic-curve keys with ML-DSA-87 for signatures and ML-KEM-1024 for key establishment."
     },
     {
@@ -207,6 +257,7 @@
       "line": 20,
       "algorithm": "ECC",
       "severity": "HIGH",
+      "rule_id": "PQC-ECC",
       "recommendation": "TLS private key uses ECDSA P-256. ECDSA P-256 is quantum-vulnerable at every key size and curve. CNSA 2.0 replaces RSA and elliptic-curve keys with ML-DSA-87 for signatures and ML-KEM-1024 for key establishment."
     },
     {
@@ -214,13 +265,15 @@
       "line": 26,
       "algorithm": "TLS",
       "severity": "HIGH",
-      "recommendation": "SSL policy ELBSecurityPolicy-2016-08 allows deprecated TLS versions"
+      "rule_id": "PQC-TLS",
+      "recommendation": "SSL policy ELBSecurityPolicy-2016-08 allows deprecated TLS versions. Use TLS 1.3 only, with a hybrid post-quantum key exchange such as X25519MLKEM768 (X25519 combined with ML-KEM) where both ends support it. TLS 1.2 and older lack the post-quantum key exchange groups, and TLS 1.1 and older are broken today."
     },
     {
       "path": "src/terraform/kms_weak.tf",
       "line": 34,
       "algorithm": "RSA",
-      "severity": "CRITICAL",
+      "severity": "HIGH",
+      "rule_id": "PQC-RSA",
       "recommendation": "ACM certificate uses RSA_2048. RSA_2048 is quantum-vulnerable at every key size and curve. CNSA 2.0 replaces RSA and elliptic-curve keys with ML-DSA-87 for signatures and ML-KEM-1024 for key establishment."
     },
     {
@@ -228,32 +281,36 @@
       "line": 41,
       "algorithm": "TLS",
       "severity": "HIGH",
+      "rule_id": "PQC-TLS-WEAK",
       "recommendation": "CloudFront minimum TLS version is 1.1. CNSA 2.0 requires TLS 1.3."
     },
     {
       "path": "src/terraform/kms_weak.tf",
       "line": 48,
       "algorithm": "TLS",
-      "severity": "HIGH",
-      "recommendation": "IAM server certificate upload detected. Verify the uploaded certificate meets CNSA 2.0 requirements."
+      "severity": "LOW",
+      "rule_id": "PQC-TLS",
+      "recommendation": "This resource uploads a certificate that is defined elsewhere in your configuration: no certificate is on this line and the certificate is stored elsewhere, so check its key algorithm and expiry where it is issued."
     }
   ],
   "summary": {
-    "files_discovered": 4,
-    "files_examined": 4,
+    "files_discovered": 6,
+    "files_examined": 6,
     "files_not_applicable": 0,
     "files_not_fully_examined": {},
     "chunks_total": 1,
     "chunks_failed": 0,
     "findings_by_severity": {
-      "CRITICAL": 3,
-      "HIGH": 20,
+      "CRITICAL": 5,
+      "HIGH": 16,
       "MEDIUM": 0,
-      "LOW": 0,
-      "INFO": 3
+      "LOW": 2,
+      "INFO": 4
     },
     "severity_threshold": "MEDIUM",
-    "findings_at_or_above_threshold": 23,
-    "ended_with_error": false
+    "findings_at_or_above_threshold": 21,
+    "ended_with_error": false,
+    "files_not_read_by_name": 0,
+    "files_not_read_by_name_listed": []
   }
 }

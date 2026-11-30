@@ -5,7 +5,7 @@ RSA, ECDSA, weak TLS and KMS settings in Python, Java, Go and Terraform). None o
 anything real. It exists so you can see what the [Qryptive scanner](https://github.com/qryptive/pqc-scanner-action) reports.
 
 **See a result:** read the [recorded result](expected/RESULT.md). No GitHub sign-in needed. The
-last recorded run found 26 entries: 3 critical, 20 high and 3 informational. If you are signed in
+last recorded run found 27 entries: 5 critical, 16 high, 2 low and 4 informational. If you are signed in
 to GitHub, you can also open the latest run in the [Actions tab](../../actions) for its job summary
 and the full report artifact `qryptive-scan-report`. GitHub hides both from signed-out visitors.
 
@@ -22,4 +22,4 @@ key. What is sent, and when:
 
 Add the same scan to your own repository: [qryptive.ai/scanner/install](https://qryptive.ai/scanner/install).
 
-Scanner image used for the recorded run: `ghcr.io/qryptive/pqc-scanner@sha256:f3dd8cdb4fa6393ecbbf1b2ff10f500be8eb9072a8538ea38009ffd1feedf760`
+Scanner image used for the recorded run: `ghcr.io/qryptive/pqc-scanner@sha256:e5c1dddc2547ce396c605bea122bdd4481d903e4dfb880133bef0b341f8946bf`
